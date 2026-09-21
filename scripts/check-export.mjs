@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve("out");
+const basePath = "/portfolio";
 const pages = ["index.html", "projects/anuvu/index.html", "projects/mediashippers/index.html", "404.html"];
 const errors = [];
 for (const relative of pages) {
@@ -10,11 +11,15 @@ for (const relative of pages) {
   const html = fs.readFileSync(file, "utf8");
   if (!/<title>[^<]+<\/title>/.test(html)) errors.push(`Missing title: ${relative}`);
   if (!/name="description"/.test(html)) errors.push(`Missing description: ${relative}`);
-  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+  for (const match of html.replace(/<link\b[^>]*\brel="(?:preconnect|dns-prefetch)"[^>]*>/g, "").matchAll(/(?:href|src)="([^"]+)"/g)) {
     const value = match[1].replaceAll("&amp;", "&");
     if (/^(https?:|mailto:|tel:|data:)/.test(value)) continue;
     const [route, fragment] = value.split("#");
-    const cleanRoute = decodeURIComponent(route.split("?")[0]);
+    let cleanRoute = decodeURIComponent(route.split("?")[0]);
+    if (cleanRoute.startsWith("/") && cleanRoute !== basePath && !cleanRoute.startsWith(basePath + "/")) {
+      errors.push(relative + ": URL is missing the GitHub Pages base path: " + value);
+    }
+    if (cleanRoute === basePath || cleanRoute.startsWith(basePath + "/")) cleanRoute = cleanRoute.slice(basePath.length) || "/";
     let target = cleanRoute.startsWith("/") ? path.join(root, cleanRoute) : path.resolve(path.dirname(file), cleanRoute || path.basename(file));
     if (fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, "index.html");
     if (!fs.existsSync(target)) { errors.push(`${relative}: missing local target ${value}`); continue; }

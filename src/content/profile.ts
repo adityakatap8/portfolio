@@ -3,14 +3,14 @@ export const siteConfig = {
   name: "Aditya Katap",
   role: "Full Stack Engineer",
   location: "Pune, India",
-  url: "https://aditya-developer-portfolio.aditya-katap.chatgpt.site",
+  url: "https://adityakatap8.github.io/portfolio",
   description: "Aditya Katap, Full Stack Engineer in Pune, India. Production experience with React, Node.js, PostgreSQL and AWS, with a growing focus on Java and AI-powered applications.",
   links: {
-    github: "",
+    github: "https://github.com/adityakatap8",
     linkedin: "https://www.linkedin.com/in/aditya-katap-62767b198/",
     email: "adityakatap8@gmail.com",
     phone: "+918855033534",
-    // Add public/resume.pdf, then set this to "/resume.pdf".
+    // Add public/resume.pdf, then set this to "/portfolio/resume.pdf".
     resume: "",
   },
 };

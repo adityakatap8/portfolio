@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   openGraph: { type: "website", locale: "en_IN", siteName: "Aditya Katap — Engineering Portfolio", title: "Aditya Katap — Full Stack Engineer", description: siteConfig.description, url: siteConfig.url },
   twitter: { card: "summary", title: "Aditya Katap — Full Stack Engineer", description: siteConfig.description },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/portfolio/favicon.svg" },
   robots: { index: true, follow: true },
 };
 

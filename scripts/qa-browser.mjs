@@ -1,7 +1,7 @@
 import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
-const origin = process.env.PORTFOLIO_QA_URL || "http://127.0.0.1:4174";
+const origin = process.env.PORTFOLIO_QA_URL || "http://127.0.0.1:4173/portfolio";
 const browser = await chromium.launch({ channel: "msedge", headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
 const page = await context.newPage();
@@ -32,7 +32,7 @@ for (const route of ["/", "/projects/anuvu/", "/projects/mediashippers/"]) {
 await page.setViewportSize({ width: 1126, height: 900 });
 await page.goto(origin, { waitUntil: "networkidle" });
 await page.screenshot({ path: "artifacts/home-desktop.png" });
-await page.locator('a[href="/#projects"]').first().click();
+await page.locator('a[href="/portfolio/#projects"]').first().click();
 await page.waitForURL("**/#projects");
 await page.screenshot({ path: "artifacts/projects-desktop.png" });
 await page.getByRole("link", { name: "Explore the case study" }).click();

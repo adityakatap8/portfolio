@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:4173. The development server reloads after edits.
+Open http://127.0.0.1:4173/portfolio/. The development server reloads after edits.
 
 ```sh
 npm run lint
@@ -30,7 +30,7 @@ Edit `src/content/profile.ts`, specifically `siteConfig.links`:
 - `linkedin`: your actual HTTPS LinkedIn profile URL.
 - `email`: your email address, without `mailto:`.
 - `phone`: your international phone number, used for a clickable `tel:` link.
-- `resume`: place your PDF at `public/resume.pdf`, then set this to `/resume.pdf`.
+- `resume`: place your PDF at `public/resume.pdf`, then set this to `/portfolio/resume.pdf`.
 
 Empty values are deliberately omitted from navigation and contact actions. The site does not contain invented profiles, a nonfunctional contact form, or an empty downloadable resume. Update `siteConfig.url` if moving to another domain; it controls canonicals, sitemap entries, Open Graph URLs, and structured data.
 
@@ -58,3 +58,6 @@ No portrait or project screenshots were supplied. The design uses actual technic
 ## Hosting
 
 The existing Sites project identity is preserved in `.openai/hosting.json`; its static output directory is `out`. The Site remains private until its audience is intentionally changed. Search metadata becomes externally useful when the site is made public. Do not commit generated `out/`, temporary archives, secrets, or local QA screenshots.
+
+## GitHub Pages
+The deployment target is https://adityakatap8.github.io/portfolio/. The Next.js basePath is /portfolio. Enable Settings > Pages > GitHub Actions in the adityakatap8/portfolio repository. The workflow in .github/workflows/deploy.yml builds and publishes out/ on pushes to main. Public assets such as a future resume must include /portfolio in their URLs. The original Sites configuration is retained as historical configuration; GitHub Actions does not use it.

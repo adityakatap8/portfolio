@@ -7,8 +7,9 @@ export const siteConfig = {
   description: "Aditya Katap, Full Stack Engineer in Pune, India. Production experience with React, Node.js, PostgreSQL and AWS, with a growing focus on Java and AI-powered applications.",
   links: {
     github: "",
-    linkedin: "",
-    email: "",
+    linkedin: "https://www.linkedin.com/in/aditya-katap-62767b198/",
+    email: "adityakatap8@gmail.com",
+    phone: "+918855033534",
     // Add public/resume.pdf, then set this to "/resume.pdf".
     resume: "",
   },

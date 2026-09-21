@@ -29,6 +29,7 @@ Edit `src/content/profile.ts`, specifically `siteConfig.links`:
 - `github`: your actual HTTPS GitHub profile URL.
 - `linkedin`: your actual HTTPS LinkedIn profile URL.
 - `email`: your email address, without `mailto:`.
+- `phone`: your international phone number, used for a clickable `tel:` link.
 - `resume`: place your PDF at `public/resume.pdf`, then set this to `/resume.pdf`.
 
 Empty values are deliberately omitted from navigation and contact actions. The site does not contain invented profiles, a nonfunctional contact form, or an empty downloadable resume. Update `siteConfig.url` if moving to another domain; it controls canonicals, sitemap entries, Open Graph URLs, and structured data.

@@ -12,7 +12,7 @@ for (const relative of pages) {
   if (!/name="description"/.test(html)) errors.push(`Missing description: ${relative}`);
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const value = match[1].replaceAll("&amp;", "&");
-    if (/^(https?:|mailto:|data:)/.test(value)) continue;
+    if (/^(https?:|mailto:|tel:|data:)/.test(value)) continue;
     const [route, fragment] = value.split("#");
     const cleanRoute = decodeURIComponent(route.split("?")[0]);
     let target = cleanRoute.startsWith("/") ? path.join(root, cleanRoute) : path.resolve(path.dirname(file), cleanRoute || path.basename(file));

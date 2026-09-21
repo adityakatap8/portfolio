@@ -7,3 +7,5 @@ out/
 .env*
 !.env.example
 artifacts/
+
+next-env.d.ts

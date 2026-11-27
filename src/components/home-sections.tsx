@@ -46,6 +46,21 @@ export function EducationAndLearning() {
 
 export function Contact() {
   const { links } = siteConfig;
-  const hasLinks = Boolean(links.email || links.linkedin || links.resume || links.phone);
-  return <section id="contact" className="about-grid"><SectionHeading number="11" label="Contact" title="Let’s build something." description="Full-stack engineering, backend systems, and thoughtful software. Pune, India." /><div className="contact-links">{links.email && <a href={`mailto:${links.email}`}>{links.email} <Arrow diagonal /></a>}{links.linkedin && <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a>}{links.phone && <a href={`tel:${links.phone}`}>+91 88550 33534 <Arrow diagonal /></a>}{links.resume && <a href={links.resume} download="Aditya_Katap_Resume.pdf">Download Resume <Arrow /></a>}{!hasLinks && <div className="contact-empty"><span className="eyebrow">CONTACT DETAILS</span><p>Direct contact links will be added here.</p><p>Email, LinkedIn, phone, and resume are not yet listed.</p></div>}</div></section>;
+
+  return (
+    <section id="contact" className="about-grid">
+      <SectionHeading
+        number="11"
+        label="Contact"
+        title="Let’s build something."
+        description="Full-stack engineering, backend systems, and thoughtful software. Pune, India."
+      />
+      <div className="contact-links">
+        {links.email && <a href={`mailto:${links.email}`}>{links.email} <Arrow diagonal /></a>}
+        {links.linkedin && <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a>}
+        {links.phone && <a href={`tel:${links.phone}`}>+91 88550 33534 <Arrow diagonal /></a>}
+        <a href="/portfolio/resume.pdf" download="Aditya_Katap_Resume.pdf">Download Resume <Arrow /></a>
+      </div>
+    </section>
+  );
 }
